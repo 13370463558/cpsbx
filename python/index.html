@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青野自然 · 守护身边的绿色</title>
+  <meta name="description" content="青野自然是一个关注湿地保护、社区花园与自然教育的环保主页。">
+  <style>
+    :root {
+      --green-900: #173e2b;
+      --green-700: #256647;
+      --green-500: #3f9d6e;
+      --green-100: #e8f4ec;
+      --cream: #fbfaf4;
+      --ink: #26332c;
+      --muted: #63736a;
+      --line: #dce8df;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* 顶栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: var(--green-900);
+    }
+
+    .brand svg { flex: none; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--green-700); }
+
+    /* 首屏 */
+    .hero {
+      padding: 96px 0 88px;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(63, 157, 110, 0.18), transparent 70%),
+        radial-gradient(700px 360px at 0% 110%, rgba(120, 180, 90, 0.12), transparent 70%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--green-700);
+      background: var(--green-100);
+      border: 1px solid #cfe4d6;
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      max-width: 760px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.25;
+      color: var(--green-900);
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      margin: 0 0 34px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--green-700);
+      color: #fff;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--green-900);
+      transform: translateY(-1px);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--green-700);
+      border: 1px solid #bfd6c7;
+    }
+
+    .btn.ghost:hover {
+      background: var(--green-100);
+      color: var(--green-900);
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* 通用区块 */
+    section { padding: 76px 0; }
+
+    .section-head { margin-bottom: 42px; }
+
+    .section-head .eyebrow {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--green-500);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3.2vw, 32px);
+      color: var(--green-900);
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+    }
+
+    /* 行动卡片 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 26px 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 28px rgba(23, 62, 43, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .card .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: var(--green-100);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--green-900);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 数据条 */
+    .stats {
+      background: var(--green-900);
+      color: #e9f3ec;
+      border-radius: 18px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .stats span {
+      font-size: 14px;
+      color: #b9d2c2;
+    }
+
+    /* 参与 */
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .join-box {
+      padding: 30px;
+      background: var(--green-100);
+      border-radius: 16px;
+      border: 1px solid #d2e6da;
+    }
+
+    .join-box h3 {
+      margin: 0 0 14px;
+      color: var(--green-900);
+      font-size: 19px;
+    }
+
+    .join-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #40574a;
+      font-size: 15px;
+    }
+
+    .join-box li { margin-bottom: 8px; }
+
+    /* 页脚 */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 56px 0; }
+      .join-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="青野自然 首页">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21c5-4 8-8.2 8-12.5C20 5 16.5 3 12 3S4 5 4 8.5C4 12.8 7 17 12 21Z" fill="#3f9d6e" opacity="0.25"/>
+          <path d="M12 21C9.6 14.8 8 9.9 12 3c4 6.9 2.4 11.8 0 18Z" stroke="#256647" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12 17c1.8-2.2 3-4.4 3.6-6.8M12 13.5c-1.4-1.4-2.5-3-3.2-4.8" stroke="#256647" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        青野自然
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#about">关于我们</a>
+        <a href="#actions">我们的行动</a>
+        <a href="#join">参与方式</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="tag">自然 · 生态 · 可持续</span>
+        <h1>与自然同行，<br>让绿色成为日常。</h1>
+        <p>我们相信，每一次弯腰拾起一片落叶，每一次为窗台添一盆绿植，都是对这片土地的温柔回应。青野自然致力于湿地保护、社区花园与自然教育，邀请你一起把身边的绿色守好。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#actions">了解我们的行动</a>
+          <a class="btn ghost" href="#join">加入志愿者</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">About Us</div>
+          <h2>关于青野自然</h2>
+          <p>青野自然是一群热爱山野与城市绿地的普通人组成的环保志愿团队。我们关注身边的河流、湿地、公园与社区角落，用持续的小行动，让生态变得更好。</p>
+        </div>
+        <div class="stats" role="list">
+          <div role="listitem"><strong>6</strong><span>年持续行动</span></div>
+          <div role="listitem"><strong>42</strong><span>片守护绿地</span></div>
+          <div role="listitem"><strong>1,800+</strong><span>位志愿者</span></div>
+          <div role="listitem"><strong>128</strong><span>场自然课堂</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What We Do</div>
+          <h2>我们的行动</h2>
+          <p>从城市湿地到社区花园，从垃圾分类到无痕山林，我们把环保理念变成每个人都能参与的日常实践。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 14c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 2.5-2.5 3-2.5" stroke="#256647" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M3 19c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 2.5-2.5 3-2.5" stroke="#3f9d6e" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8 9.5C9.5 6 12 4 14.5 4" stroke="#256647" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>湿地与河流守护</h3>
+            <p>定期开展河岸清理与湿地巡护，记录水鸟与水生植物，让城市里的自然栖息地更完整。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21V9" stroke="#256647" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 11c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6ZM12 15c0-3-2.2-5.2-5.2-5.2 0 3 2.2 5.2 5.2 5.2Z" stroke="#3f9d6e" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 21h8" stroke="#256647" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>社区花园共建</h3>
+            <p>和居民一起把闲置角落变成小花园，种植本土花草与香草，让绿色在街巷里生长。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19L12 5l8 14H4Z" stroke="#256647" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8.5 19L12 13l3.5 6" stroke="#3f9d6e" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>无痕山林</h3>
+            <p>倡导徒步与露营中的「无痕」原则：带走垃圾、不惊扰野生动物、不留下人为痕迹。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z" stroke="#256647" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 8h8M8 11.5h6" stroke="#3f9d6e" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>自然教育课堂</h3>
+            <p>走进校园与社区，用观察、手作与户外课程，带孩子们认识身边的草木与四季变化。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" style="padding-top: 0;">
+      <div class="wrap join-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 20px;">
+            <div class="eyebrow">Get Involved</div>
+            <h2>参与方式</h2>
+            <p>不需要特别的经验，只要愿意花一点时间，就能成为绿色行动的一部分。</p>
+          </div>
+          <p style="color: var(--muted); font-size: 15px; margin: 0;">你可以从周末的一次河岸清理开始，也可以在自己的社区发起一座小花园。我们会提供工具、培训与同伴支持。</p>
+        </div>
+        <div class="join-box">
+          <h3>你可以这样加入</h3>
+          <ul>
+            <li>报名参加周末的河岸/湿地清理活动</li>
+            <li>成为社区花园的日常养护志愿者</li>
+            <li>带领孩子参加一场自然观察课堂</li>
+            <li>把低碳与垃圾分类的习惯分享给身边人</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> 青野自然 · 守护身边的绿色</span>
+      <span>联系邮箱：hello@qingye-nature.example</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

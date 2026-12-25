@@ -1,0 +1,7 @@
+.git
+.github
+*.md
+license
+node_modules
+__pycache__
+*.pyc
